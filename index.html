@@ -37,7 +37,7 @@
       padding: 1rem;
     }
 
-    /* 全屏遮罩：降低黑色透明度，让底图更亮，同时加一点模糊防止文字看不清 */
+    /* 全屏遮罩 */
     body::before {
       content: "";
       position: fixed;
@@ -433,7 +433,8 @@
       font-weight: 600;
     }
 
-    .tag-alipay { background: rgba(0, 136, 255, 0.2); color: #4da6ff; border: 1px solid rgba(0, 136, 255, 0.3); }
+    /* 修改了标签颜色，匹配新的图标色系 */
+    .tag-alipay { background: rgba(179, 136, 255, 0.2); color: #b388ff; border: 1px solid rgba(179, 136, 255, 0.3); }
     .tag-bank { background: rgba(196, 30, 58, 0.2); color: #ef5350; border: 1px solid rgba(196, 30, 58, 0.3); }
 
     .record-category { font-size: 0.65rem; color: #d4b0b0; }
@@ -560,20 +561,20 @@
       <p>「破坏一切程度的能力」用来记账 · 红魔馆地下省钱计划</p>
     </div>
 
-    <!-- 余额卡片：支付宝与银行卡 -->
+    <!-- 余额卡片：帕秋莉的魔导书与蕾米莉亚的私房钱 -->
     <div class="balance-card">
       <div class="balance-split">
-        <!-- 支付宝余额 -->
+        <!-- 魔导书余额 -->
         <div class="balance-item">
           <div class="balance-info">
-            <h3><i class="fab fa-alipay" style="margin-right:0.2rem; color:#4da6ff;"></i> 帕秋莉的魔导书（支付宝）</h3>
+            <h3><i class="fas fa-book-sparkles" style="margin-right:0.2rem; color:#b388ff;"></i> 帕秋莉的魔导书（支付宝）</h3>
             <div class="balance-amount" id="alipayBalanceDisplay">¥0.00</div>
           </div>
         </div>
-        <!-- 银行卡(禁忌)余额 -->
+        <!-- 私房钱余额 -->
         <div class="balance-item">
           <div class="balance-info">
-            <h3><i class="fas fa-skull" style="margin-right:0.2rem; color:#c41e3a;"></i> 蕾米莉亚的私房钱（银行卡）</h3>
+            <h3><i class="fas fa-crown" style="margin-right:0.2rem; color:#c41e3a;"></i> 蕾米莉亚的私房钱（银行卡）</h3>
             <div class="balance-amount" id="bankBalanceDisplay">¥0.00</div>
           </div>
         </div>
@@ -617,7 +618,7 @@
               <span class="input-icon"><i class="fas fa-university"></i></span>
               <select id="accountSelect">
                 <option value="alipay">📖 帕秋莉的魔导书（支付宝）</option>
-                <option value="bank">🏦 蕾米莉亚的私房钱（银行卡）</option>
+                <option value="bank">👑 蕾米莉亚的私房钱（银行卡）</option>
               </select>
             </div>
           </div>
@@ -783,7 +784,6 @@
 
         records.forEach(r => {
           const amount = Number(r.amount);
-          // 兼容老数据：没有 account 的算作 bank
           const account = r.account || 'bank';
 
           if (r.type === 'income') {
@@ -834,7 +834,7 @@
           const account = record.account || 'bank';
           const accountTag = account === 'alipay' 
             ? '<span class="record-tag tag-alipay">📖 魔导书</span>' 
-            : '<span class="record-tag tag-bank">🏦 私房钱</span>';
+            : '<span class="record-tag tag-bank">👑 私房钱</span>';
           
           html += `
             <div class="record-item">
@@ -917,7 +917,7 @@
           amount: amount,
           description: finalDesc,
           category: category,
-          account: account // 保存账户
+          account: account
         });
 
         amountInput.value = '';
