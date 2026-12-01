@@ -42,17 +42,16 @@
       content: "";
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(10, 2, 4, 0.45); /* 从0.75降到0.45，图像更清晰 */
-      backdrop-filter: blur(2px); /* 全屏轻微模糊 */
+      background: rgba(10, 2, 4, 0.45); 
+      backdrop-filter: blur(2px); 
       z-index: -1;
     }
 
     .app-container {
       max-width: 1100px;
       width: 100%;
-      /* 降低面板不透明度，让背景透出来 */
       background: rgba(30, 10, 14, 0.65); 
-      backdrop-filter: blur(12px); /* 提高毛玻璃模糊度，保证文字清晰 */
+      backdrop-filter: blur(12px); 
       -webkit-backdrop-filter: blur(12px);
       border-radius: 2rem;
       box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(200, 50, 50, 0.4);
@@ -73,7 +72,7 @@
     }
 
     .header::after {
-      content: "✧ 七色水晶 ✧";
+      content: "✧ 四重存在 ✧";
       position: absolute;
       right: 1.5rem;
       top: 1.2rem;
@@ -90,7 +89,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 0.5rem;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8); /* 增强文字阴影对抗背景干扰 */
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8); 
     }
 
     .header h1 i {
@@ -125,8 +124,8 @@
       padding: 1.2rem;
       border-radius: 1.5rem;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      flex-direction: column;
+      gap: 1rem;
       box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(200, 50, 50, 0.3);
       border: 1px solid rgba(107, 26, 37, 0.8);
       position: relative;
@@ -141,16 +140,34 @@
       background: linear-gradient(90deg, #00bcd4, #2196f3, #9c27b0, #e91e63, #ff9800, #ffeb3b, #8bc34a, #00bcd4);
     }
 
+    .balance-split {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .balance-item {
+      flex: 1;
+      min-width: 140px;
+      background: rgba(20, 5, 8, 0.4);
+      padding: 0.8rem 1rem;
+      border-radius: 1rem;
+      border: 1px solid rgba(200, 30, 50, 0.2);
+    }
+
     .balance-info h3 {
       font-size: 0.7rem;
       font-weight: 400;
       text-transform: uppercase;
       letter-spacing: 1px;
       color: #d4b0b0;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
     }
 
     .balance-amount {
-      font-size: 2.2rem;
+      font-size: 1.8rem;
       font-weight: 700;
       line-height: 1.2;
       margin-top: 0.2rem;
@@ -160,8 +177,7 @@
 
     .balance-stats {
       display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
+      gap: 1rem;
       background: rgba(20, 5, 8, 0.6);
       padding: 0.6rem 1rem;
       border-radius: 1rem;
@@ -170,9 +186,9 @@
 
     .stat-item {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
+      flex-direction: column;
+      gap: 0.2rem;
+      flex: 1;
     }
 
     .stat-label {
@@ -199,7 +215,6 @@
     }
 
     .card {
-      /* 卡片背景极度透明，靠模糊来区分层级 */
       background: rgba(42, 18, 21, 0.4);
       border-radius: 1.5rem;
       padding: 1.2rem;
@@ -278,7 +293,7 @@
       font-size: 0.9rem;
       outline: none;
       transition: 0.2s;
-      background: rgba(20, 5, 8, 0.6); /* 输入框稍微深一点保证可读性 */
+      background: rgba(20, 5, 8, 0.6); 
       font-weight: 500;
       color: #f5e6d3;
     }
@@ -403,7 +418,25 @@
     }
 
     .record-desc { font-weight: 500; color: #f5e6d3; font-size: 0.9rem; text-shadow: 0 1px 2px rgba(0,0,0,0.8); }
-    .record-category { font-size: 0.65rem; color: #d4b0b0; margin-top: 0.1rem; }
+    
+    .record-tags {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.15rem;
+    }
+    
+    .record-tag {
+      font-size: 0.55rem;
+      padding: 0.1rem 0.3rem;
+      border-radius: 0.3rem;
+      font-weight: 600;
+    }
+
+    .tag-alipay { background: rgba(0, 136, 255, 0.2); color: #4da6ff; border: 1px solid rgba(0, 136, 255, 0.3); }
+    .tag-bank { background: rgba(196, 30, 58, 0.2); color: #ef5350; border: 1px solid rgba(196, 30, 58, 0.3); }
+
+    .record-category { font-size: 0.65rem; color: #d4b0b0; }
     .record-amount { font-weight: 700; font-size: 0.95rem; white-space: nowrap; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
 
     .record-amount.income { color: #8bc34a; }
@@ -507,11 +540,12 @@
       .left-panel { flex: 1.3; min-width: 300px; }
       .right-panel { flex: 1; min-width: 260px; }
       .balance-card { padding: 1.6rem 2rem; margin: 1.5rem 1.5rem 0 1.5rem; }
+      .balance-split { flex-direction: row; }
       .balance-stats { flex-direction: row; gap: 1.5rem; padding: 0.8rem 1.5rem; }
       .stat-item { flex-direction: column; text-align: center; gap: 0.2rem; }
       .header { padding: 1.8rem 2rem 1rem 2rem; }
       .header h1 { font-size: 1.8rem; }
-      .balance-amount { font-size: 2.8rem; }
+      .balance-amount { font-size: 2.2rem; }
       .records-list { max-height: 340px; }
     }
   </style>
@@ -526,18 +560,33 @@
       <p>「破坏一切程度的能力」用来记账 · 红魔馆地下省钱计划</p>
     </div>
 
+    <!-- 余额卡片：支付宝与银行卡 -->
     <div class="balance-card">
-      <div class="balance-info">
-        <h3><i class="fas fa-skull" style="margin-right:0.2rem;"></i> 禁忌余额</h3>
-        <div class="balance-amount" id="balanceDisplay">¥0.00</div>
+      <div class="balance-split">
+        <!-- 支付宝余额 -->
+        <div class="balance-item">
+          <div class="balance-info">
+            <h3><i class="fab fa-alipay" style="margin-right:0.2rem; color:#4da6ff;"></i> 帕秋莉的魔导书（支付宝）</h3>
+            <div class="balance-amount" id="alipayBalanceDisplay">¥0.00</div>
+          </div>
+        </div>
+        <!-- 银行卡(禁忌)余额 -->
+        <div class="balance-item">
+          <div class="balance-info">
+            <h3><i class="fas fa-skull" style="margin-right:0.2rem; color:#c41e3a;"></i> 蕾米莉亚的私房钱（银行卡）</h3>
+            <div class="balance-amount" id="bankBalanceDisplay">¥0.00</div>
+          </div>
+        </div>
       </div>
+      
+      <!-- 总计收支统计 -->
       <div class="balance-stats">
         <div class="stat-item">
-          <div class="stat-label">吸血（收入）</div>
+          <div class="stat-label">吸血所得（总收入）</div>
           <div class="stat-value income" id="totalIncomeDisplay">¥0.00</div>
         </div>
         <div class="stat-item">
-          <div class="stat-label">破坏（支出）</div>
+          <div class="stat-label">破坏消耗（总支出）</div>
           <div class="stat-value expense" id="totalExpenseDisplay">¥0.00</div>
         </div>
       </div>
@@ -561,22 +610,34 @@
             </button>
           </div>
 
+          <!-- 账户选择 -->
           <div class="form-group">
-            <label><i class="fas fa-gem" style="color:#c41e3a;margin-right:0.2rem;"></i> 金额（水晶）</label>
+            <label><i class="fas fa-wallet" style="color:#c41e3a;margin-right:0.2rem;"></i> 掠夺目标（资金账户）</label>
+            <div class="input-wrapper">
+              <span class="input-icon"><i class="fas fa-university"></i></span>
+              <select id="accountSelect">
+                <option value="alipay">📖 帕秋莉的魔导书（支付宝）</option>
+                <option value="bank">🏦 蕾米莉亚的私房钱（银行卡）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label><i class="fas fa-gem" style="color:#c41e3a;margin-right:0.2rem;"></i> 水晶数量（金额）</label>
             <div class="input-wrapper">
               <span class="input-icon"><i class="fas fa-yen-sign"></i></span>
               <input type="number" id="amountInput" placeholder="0.00" min="0" step="0.01">
-              <button class="btn-clear-amount" id="clearAmountBtn" title="金额归零">
+              <button class="btn-clear-amount" id="clearAmountBtn" title="破坏归零">
                 <i class="fas fa-eraser"></i>
               </button>
             </div>
           </div>
 
           <div class="form-group">
-            <label><i class="fas fa-feather" style="color:#c41e3a;margin-right:0.2rem;"></i> 描述</label>
+            <label><i class="fas fa-feather" style="color:#c41e3a;margin-right:0.2rem;"></i> 战斗描述</label>
             <div class="input-wrapper">
               <span class="input-icon"><i class="fas fa-tag"></i></span>
-              <input type="text" id="descInput" placeholder="例如：蕾米莉亚给的零花钱">
+              <input type="text" id="descInput" placeholder="例如：破坏蕾米莉亚的下午茶">
             </div>
           </div>
 
@@ -603,8 +664,8 @@
         <!-- 禁忌历史列表 -->
         <div class="card">
           <div class="card-title">
-            <i class="fas fa-clock-rotate-left"></i> 禁忌历史
-            <button class="action-btn" id="clearHistoryBtn"><i class="fas fa-trash-alt"></i> 清除历史</button>
+            <i class="fas fa-clock-rotate-left"></i> 破坏轨迹（历史）
+            <button class="action-btn" id="clearHistoryBtn"><i class="fas fa-trash-alt"></i> 清除记忆</button>
           </div>
           <div class="records-list" id="recordsList">
             <div class="empty-state">「什么都没有哦……就像笼中鸟一样」</div>
@@ -667,9 +728,10 @@
 
   <script>
     (function() {
+      // 兼容老数据：如果没有account字段，默认视为bank
       let records = JSON.parse(localStorage.getItem('flandre_records')) || [
-        { id: Date.now() - 20000, type: 'expense', amount: 58.5, description: '红莓蛋糕', category: '餐饮' },
-        { id: Date.now() - 100000, type: 'income', amount: 3000, description: '蕾米莉亚姐姐给的', category: '工资' }
+        { id: Date.now() - 20000, type: 'expense', amount: 58.5, description: '破坏红莓蛋糕', category: '餐饮', account: 'bank' },
+        { id: Date.now() - 100000, type: 'income', amount: 3000, description: '蕾米莉亚姐姐给的零花钱', category: '工资', account: 'bank' }
       ];
       
       let savingPlan = JSON.parse(localStorage.getItem('flandre_savingPlan')) || { target: 2000, saved: 350 };
@@ -685,13 +747,15 @@
       const amountInput = document.getElementById('amountInput');
       const descInput = document.getElementById('descInput');
       const categorySelect = document.getElementById('categorySelect');
+      const accountSelect = document.getElementById('accountSelect');
       const addRecordBtn = document.getElementById('addRecordBtn');
       const recordsList = document.getElementById('recordsList');
       
       const clearAmountBtn = document.getElementById('clearAmountBtn');
       const clearHistoryBtn = document.getElementById('clearHistoryBtn');
 
-      const balanceDisplay = document.getElementById('balanceDisplay');
+      const alipayBalanceDisplay = document.getElementById('alipayBalanceDisplay');
+      const bankBalanceDisplay = document.getElementById('bankBalanceDisplay');
       const totalIncomeDisplay = document.getElementById('totalIncomeDisplay');
       const totalExpenseDisplay = document.getElementById('totalExpenseDisplay');
 
@@ -715,11 +779,25 @@
 
       function calculateTotals() {
         let totalIncome = 0, totalExpense = 0;
+        let alipayBalance = 0, bankBalance = 0;
+
         records.forEach(r => {
-          if (r.type === 'income') totalIncome += r.amount;
-          else totalExpense += r.amount;
+          const amount = Number(r.amount);
+          // 兼容老数据：没有 account 的算作 bank
+          const account = r.account || 'bank';
+
+          if (r.type === 'income') {
+            totalIncome += amount;
+            if (account === 'alipay') alipayBalance += amount;
+            else bankBalance += amount;
+          } else {
+            totalExpense += amount;
+            if (account === 'alipay') alipayBalance -= amount;
+            else bankBalance -= amount;
+          }
         });
-        return { income: totalIncome, expense: totalExpense, balance: totalIncome - totalExpense };
+
+        return { income: totalIncome, expense: totalExpense, alipay: alipayBalance, bank: bankBalance };
       }
 
       function escapeHtml(text) {
@@ -735,8 +813,9 @@
       }
 
       function updateBalanceDisplay() {
-        const { income, expense, balance } = calculateTotals();
-        balanceDisplay.textContent = formatMoney(balance);
+        const { income, expense, alipay, bank } = calculateTotals();
+        alipayBalanceDisplay.textContent = formatMoney(alipay);
+        bankBalanceDisplay.textContent = formatMoney(bank);
         totalIncomeDisplay.textContent = formatMoney(income);
         totalExpenseDisplay.textContent = formatMoney(expense);
       }
@@ -752,6 +831,10 @@
           const iconClass = isIncome ? 'income-bg' : 'expense-bg';
           const emoji = getCategoryEmoji(record.category);
           const sign = isIncome ? '+' : '-';
+          const account = record.account || 'bank';
+          const accountTag = account === 'alipay' 
+            ? '<span class="record-tag tag-alipay">📖 魔导书</span>' 
+            : '<span class="record-tag tag-bank">🏦 私房钱</span>';
           
           html += `
             <div class="record-item">
@@ -759,7 +842,10 @@
                 <div class="record-icon ${iconClass}">${emoji}</div>
                 <div>
                   <div class="record-desc">${escapeHtml(record.description || '无描述')}</div>
-                  <div class="record-category">${escapeHtml(record.category || '其他禁忌')}</div>
+                  <div class="record-tags">
+                    ${accountTag}
+                    <span class="record-category">${escapeHtml(record.category || '其他禁忌')}</span>
+                  </div>
                 </div>
               </div>
               <div class="record-amount ${isIncome ? 'income' : 'expense'}">${sign}${formatMoney(record.amount).slice(1)}</div>
@@ -817,10 +903,11 @@
         const amountRaw = amountInput.value.trim();
         const description = descInput.value.trim();
         const category = categorySelect.value;
+        const account = accountSelect.value;
 
-        if (!amountRaw) { alert('请输入金额（水晶数量）'); return; }
+        if (!amountRaw) { alert('妹様，请输入水晶数量！'); return; }
         const amount = parseFloat(amountRaw);
-        if (isNaN(amount) || amount <= 0) { alert('金额必须大于0'); return; }
+        if (isNaN(amount) || amount <= 0) { alert('金额必须大于0哦，不然破坏不了！'); return; }
 
         const finalDesc = description || (currentType === 'income' ? '吸血所得' : '破坏支出');
 
@@ -829,7 +916,8 @@
           type: currentType,
           amount: amount,
           description: finalDesc,
-          category: category
+          category: category,
+          account: account // 保存账户
         });
 
         amountInput.value = '';
@@ -844,8 +932,8 @@
       });
 
       clearHistoryBtn.addEventListener('click', () => {
-        if (records.length === 0) { alert('目前没有任何历史记录哦！'); return; }
-        const confirmClear = confirm('⚠️ 警告：确定要清空所有的收入/支出记录吗？\n\n清空后余额将重新计算，该操作不可撤销！');
+        if (records.length === 0) { alert('目前没有任何破坏轨迹哦！'); return; }
+        const confirmClear = confirm('⚠️ 警告：确定要清空所有的吸血与破坏记录吗？\n\n清空后余额将重新计算，该操作不可撤销！');
         if (confirmClear) {
           records = [];
           saveData();
